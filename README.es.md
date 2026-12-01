@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-settlement-docs-hero-en-dark.webp">
-  <img src="docs/assets/dsh-settlement-docs-hero-en-light.webp" width="100%" alt="Banner de dsh-settlement-docs: a la izquierda el nombre, dos frases de valor, el subtítulo del flujo y el pie; a la derecha la hoja de comprobación de settlement_check — las 14 líneas de la lista de vivienda con copias exigidas/entregadas, marcas de firma/sello y veredicto: JS-01 con copias insuficientes, JS-08 y JS-12 faltantes, JS-10 sin sello y JS-14 opcional ausente; el pie muestra completitud 66.67% (8/12 exigidos), global 64.29% (9/14), 4 bloqueantes / 1 aviso y el recibo de exportación de 15 filas; cifras del ejemplo quickstart">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-hero-en-light.webp" width="100%" alt="Banner de dsh-settlement-docs: a la izquierda el nombre, dos frases de valor, el subtítulo del flujo y el pie; a la derecha la hoja de comprobación de settlement_check — las 14 líneas de la lista de vivienda con copias exigidas/entregadas, marcas de firma/sello y veredicto: JS-01 con copias insuficientes, JS-08 y JS-12 faltantes, JS-10 sin sello y JS-14 opcional ausente; el pie muestra completitud 66.67% (8/12 exigidos), global 64.29% (9/14), 4 bloqueantes / 1 aviso y el recibo de exportación de 15 filas; cifras del ejemplo quickstart">
 </picture>
 
 # dsh-settlement-docs
@@ -40,8 +40,8 @@ Alinea “qué documentos de liquidación final deberían haberse entregado” c
 - **No encaja:** sustituir la aceptación de archivo, la inscripción de terminación o el asesoramiento legal; OCR de PDF/escaneos/imágenes (solo CSV, nunca se lee el contenido); juzgar si un documento es auténtico o si una firma está autorizada; libros de varios proyectos o secciones (una lista por ejecución).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-settlement-docs-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-settlement-docs-flow-v5-light.svg" width="100%" alt="Estructura de dsh-settlement-docs: el CSV de la lista (código/nombre/copias exigidas/obligatorio) y el CSV de entrega (código/archivo/copias/firma/sello) se alinean por código en 14 líneas; cada línea pasa cuatro puertas — no entregado → missing u optional_missing, copias insuficientes → copies_short, sin firma → unsigned, sin sello → unstamped, y solo 4/4 es complete; el marcador da 66.67% (8/12 exigidos), 64.29% global (9/14) y 4 bloqueantes / 1 aviso; settlement_export escribe la hoja de 15 filas en $DSH_HOME/dsh-settlement-docs/exports/">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-flow-v5-light.svg" width="100%" alt="Estructura de dsh-settlement-docs: el CSV de la lista (código/nombre/copias exigidas/obligatorio) y el CSV de entrega (código/archivo/copias/firma/sello) se alinean por código en 14 líneas; cada línea pasa cuatro puertas — no entregado → missing u optional_missing, copias insuficientes → copies_short, sin firma → unsigned, sin sello → unstamped, y solo 4/4 es complete; el marcador da 66.67% (8/12 exigidos), 64.29% global (9/14) y 4 bloqueantes / 1 aviso; settlement_export escribe la hoja de 15 filas en $DSH_HOME/dsh-settlement-docs/exports/">
 </picture>
 
 ## Instalación en tres pasos
@@ -133,9 +133,9 @@ Reproduce la muestra incluida y compara con el archivo dorado:
 node samples/quickstart/run.mjs --check
 ```
 
-![Salida real del quickstart de dsh-settlement-docs](docs/assets/quickstart.png)
+![Salida real del quickstart de dsh-settlement-docs](https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/quickstart.png)
 
-![Salida real del quickstart de dsh-settlement-docs](docs/assets/dsh-settlement-docs-demo.gif)
+![Salida real del quickstart de dsh-settlement-docs](https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-demo.gif)
 
 *La versión animada de la misma ejecución.*
 

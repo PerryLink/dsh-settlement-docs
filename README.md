@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-settlement-docs-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-settlement-docs-hero-zh-light.webp" width="100%" alt="dsh-settlement-docs 横幅：左列是插件名、两行价值句、流程副标与页脚；右侧是 settlement_check 的齐套核对表——房建清单 14 项逐行给出应有/实交份数、签字/盖章与判定：JS-01 份数不足、JS-08 与 JS-12 缺件、JS-10 未盖章、JS-14 非必需缺失；底部为齐套率 66.67%（8/12 必需）、全量完整率 64.29%（9/14）、4 个阻塞 / 1 个提示和 15 行核对表导出回执；数字取自 quickstart 金标样例">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-hero-zh-light.webp" width="100%" alt="dsh-settlement-docs 横幅：左列是插件名、两行价值句、流程副标与页脚；右侧是 settlement_check 的齐套核对表——房建清单 14 项逐行给出应有/实交份数、签字/盖章与判定：JS-01 份数不足、JS-08 与 JS-12 缺件、JS-10 未盖章、JS-14 非必需缺失；底部为齐套率 66.67%（8/12 必需）、全量完整率 64.29%（9/14）、4 个阻塞 / 1 个提示和 15 行核对表导出回执；数字取自 quickstart 金标样例">
 </picture>
 
 # dsh-settlement-docs
@@ -40,8 +40,8 @@ dsh plugin --profile <profile> add dsh-settlement-docs
 - **不适合**：替代档案验收、竣工备案或法律意见；扫描件/PDF/图片的 OCR（只收 CSV，不读文件内容）；判断资料内容是否真实、签字是否有效；多项目、多标段台账（本包一次只核对一个项目的清单）。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-settlement-docs-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-settlement-docs-flow-v5-light.svg" width="100%" alt="dsh-settlement-docs 结构：资料清单 CSV（资料编码/资料名称/应有份数/是否必需）与实际提交 CSV（资料编码/文件名/份数/签字/盖章）按编码对齐成 14 行；每行依次过四道判定——未提交→missing 或 optional_missing，份数不足→copies_short，未签字→unsigned，未盖章→unstamped，四项全过才 complete；右侧记分台给出齐套率 66.67%（8/12 必需）、全量 64.29%（9/14）与 4 个阻塞 / 1 个提示；settlement_export 把 15 行核对表写到 $DSH_HOME/dsh-settlement-docs/exports/">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-flow-v5-light.svg" width="100%" alt="dsh-settlement-docs 结构：资料清单 CSV（资料编码/资料名称/应有份数/是否必需）与实际提交 CSV（资料编码/文件名/份数/签字/盖章）按编码对齐成 14 行；每行依次过四道判定——未提交→missing 或 optional_missing，份数不足→copies_short，未签字→unsigned，未盖章→unstamped，四项全过才 complete；右侧记分台给出齐套率 66.67%（8/12 必需）、全量 64.29%（9/14）与 4 个阻塞 / 1 个提示；settlement_export 把 15 行核对表写到 $DSH_HOME/dsh-settlement-docs/exports/">
 </picture>
 
 ## 三步上手
@@ -132,9 +132,9 @@ dsh plugin --profile <profile> add dsh-settlement-docs
 node samples/quickstart/run.mjs --check
 ```
 
-![dsh-settlement-docs quickstart 真实运行输出](docs/assets/quickstart.png)
+![dsh-settlement-docs quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/quickstart.png)
 
-![dsh-settlement-docs quickstart 真实运行输出](docs/assets/dsh-settlement-docs-demo.gif)
+![dsh-settlement-docs quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-demo.gif)
 
 *同一段真实运行的动图版本。*
 

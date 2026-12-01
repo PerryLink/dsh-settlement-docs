@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-settlement-docs-hero-en-dark.webp">
-  <img src="docs/assets/dsh-settlement-docs-hero-en-light.webp" width="100%" alt="dsh-settlement-docs banner: the left column is the wordmark, two value lines, flow subtitle and footer; on the right is the settlement_check completeness sheet — all 14 housing-checklist lines with required/submitted copies, signature/stamp markers and verdict: JS-01 short on copies, JS-08 and JS-12 missing, JS-10 unstamped, JS-14 optional missing; the footer shows completeness 66.67% (8/12 required), overall 64.29% (9/14), 4 blocking / 1 info and the 15-row worksheet export receipt; numbers come from the quickstart golden fixture">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-hero-en-light.webp" width="100%" alt="dsh-settlement-docs banner: the left column is the wordmark, two value lines, flow subtitle and footer; on the right is the settlement_check completeness sheet — all 14 housing-checklist lines with required/submitted copies, signature/stamp markers and verdict: JS-01 short on copies, JS-08 and JS-12 missing, JS-10 unstamped, JS-14 optional missing; the footer shows completeness 66.67% (8/12 required), overall 64.29% (9/14), 4 blocking / 1 info and the 15-row worksheet export receipt; numbers come from the quickstart golden fixture">
 </picture>
 
 # dsh-settlement-docs
@@ -40,8 +40,8 @@ Align “which final-settlement documents should have been handed over” with �
 - **Does not fit:** replacing archive acceptance, completion filing or legal advice; OCR of scanned PDFs/images (CSV only, file contents are never read); judging whether a document is genuine or a signature is authorised; multi-project / multi-section ledgers (one project checklist per run).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-settlement-docs-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-settlement-docs-flow-v5-light.svg" width="100%" alt="dsh-settlement-docs structure: the checklist CSV (code/name/required copies/required) and the submission CSV (code/filename/copies/signed/stamped) join on the document code into 14 lines; each line walks four gates — not submitted → missing or optional_missing, short copies → copies_short, not signed → unsigned, not stamped → unstamped, and only 4/4 is complete; the scoreboard reports 66.67% (8/12 required), 64.29% overall (9/14) and 4 blocking / 1 info; settlement_export writes the 15-row worksheet under $DSH_HOME/dsh-settlement-docs/exports/">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-flow-v5-light.svg" width="100%" alt="dsh-settlement-docs structure: the checklist CSV (code/name/required copies/required) and the submission CSV (code/filename/copies/signed/stamped) join on the document code into 14 lines; each line walks four gates — not submitted → missing or optional_missing, short copies → copies_short, not signed → unsigned, not stamped → unstamped, and only 4/4 is complete; the scoreboard reports 66.67% (8/12 required), 64.29% overall (9/14) and 4 blocking / 1 info; settlement_export writes the 15-row worksheet under $DSH_HOME/dsh-settlement-docs/exports/">
 </picture>
 
 ## Three-step setup
@@ -141,9 +141,9 @@ Reproduce the bundled sample and compare with the golden file:
 node samples/quickstart/run.mjs --check
 ```
 
-![dsh-settlement-docs quickstart terminal output](docs/assets/quickstart.png)
+![dsh-settlement-docs quickstart terminal output](https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/quickstart.png)
 
-![dsh-settlement-docs quickstart terminal output](docs/assets/dsh-settlement-docs-demo.gif)
+![dsh-settlement-docs quickstart terminal output](https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-demo.gif)
 
 *The animated version of the same run.*
 
