@@ -11,7 +11,7 @@
 
 Uma ferramenta de verificação de completude puramente local para o DeepSeek Harness: lê um CSV de lista de documentos e um CSV de entrega real, alinha os dois item a item, calcula a taxa de completude e exporta uma planilha de revisão que abre limpa no Excel — apenas nomes de arquivo, número de cópias e marcas de assinatura/carimbo; não lê o conteúdo dos arquivos e não envia, não acessa a rede nem chama um modelo.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
