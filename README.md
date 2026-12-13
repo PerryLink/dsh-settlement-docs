@@ -2,10 +2,9 @@
 
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-hero-zh-light.webp" width="100%" alt="dsh-settlement-docs 横幅：左列是插件名、两行价值句、流程副标与页脚；右侧是 settlement_check 的齐套核对表——房建清单 14 项逐行给出应有/实交份数、签字/盖章与判定：JS-01 份数不足、JS-08 与 JS-12 缺件、JS-10 未盖章、JS-14 非必需缺失；底部为齐套率 66.67%（8/12 必需）、全量完整率 64.29%（9/14）、4 个阻塞 / 1 个提示和 15 行核对表导出回执；数字取自 quickstart 金标样例">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-tool-card-2026-12-13.png" width="100%" alt="dsh-settlement-docs 真实工具结果卡片：DeepSeek Harness Web UI 中 settlement_check 工具调用展开后的输入参数与工具真实返回的齐套核对结果（14 项清单：缺 2 项必需资料、1 项份数不足、1 项未盖章、1 项非必需缺失；齐套率 66.67%（8/12 必需），4 个阻塞 / 1 个提示；同一轮 `settlement_export` 导出 15 行核对表）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>settlement_check</code> 工具结果的真实渲染——输入为仓内 `samples/quickstart/input/` 的房建资料清单（14 项，与内置模板逐字节一致）与 2026-11 实际提交清单（11 个文件），输出是工具真实返回的齐套核对结果（14 项清单：缺 2 项必需资料、1 项份数不足、1 项未盖章、1 项非必需缺失；齐套率 66.67%（8/12 必需），4 个阻塞 / 1 个提示；同一轮 `settlement_export` 导出 15 行核对表）。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-settlement-docs
 
@@ -275,7 +274,9 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-当前版本 `0.2.8`，73 项测试通过（`node --test test/*.test.mjs`）。发布门禁 `node scripts/gate.mjs` = 元数据 lint + 公开验收行全过 + quickstart 金标行存在。开头横幅与结构图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 出 1440×576 深浅双版 webp，手写 SVG 出 1100×660 结构图；图内数字逐字取自 `samples/quickstart/expected/result.json`；没有 benchmark 数据，所以不生成 evidence 图），可重复执行；`docs/assets/quickstart.png` 为真实运行截图，配合 `docs/assets/quickstart.log` 保留。
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-settlement-docs-tool-card-2026-12-13.png`：`settlement_check` 在仓内 `samples/quickstart/input/` 的房建资料清单（14 项，与内置模板逐字节一致）与 2026-11 实际提交清单（11 个文件）上真实运行（本地执行 `tool.execute()` + `tool.output.render()`；输入取自仓内 `samples/quickstart` 的提交样例，构造说明记在同目录 `capture.json`），其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
+
+当前版本 `0.2.9`，73 项测试通过（`node --test test/*.test.mjs`）。发布门禁 `node scripts/gate.mjs` = 元数据 lint + 公开验收行全过 + quickstart 金标行存在。开头横幅与结构图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 出 1440×576 深浅双版 webp，手写 SVG 出 1100×660 结构图；图内数字逐字取自 `samples/quickstart/expected/result.json`；没有 benchmark 数据，所以不生成 evidence 图），可重复执行；`docs/assets/quickstart.png` 为真实运行截图，配合 `docs/assets/quickstart.log` 保留。
 
 Topics：`dsh`、`dsh-plugin`、`deepseek-harness`、`settlement`、`completion-documents`、`construction`、`document-checklist`、`csv`、`perrylink`
 

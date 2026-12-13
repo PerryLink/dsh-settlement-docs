@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.9] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-settlement-docs-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `settlement_template` / `settlement_check` / `settlement_export` output on the repo's committed `samples/quickstart/input/` samples (14-item 房建 checklist, byte-identical to the built-in template, against the 2026-11 submission: 2 required missing, 1 short copies, 1 unstamped, 1 optional missing; completeness 66.67% (8/12 required), 4 blocking / 1 info; a 15-row review worksheet is exported). `capture.json` (new) and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256, plus the input construction. README version lines synced to 0.2.9. Generated banner/flow/demo images stay in docs/assets as illustrative mockups. No code/API change.
+
 ### Fixed
 
 - Docs: the five README version lines now match `package.json` (0.2.8). The Spanish, Portuguese and Hindi READMEs still declared 0.2.1 and the Chinese and English ones 0.2.7; 73 tests pass unchanged, no code/API change.

@@ -12,5 +12,37 @@
     "log_sha256": "3045252ebdda5a61c8d83d0c2cc15447673366915c7850ea7bb92429c10206b5",
     "image_sha256": "52baf454751b23c8ae23fa0465c30f92ea5020fbd1cc7ab9eb2c8a9f3322f317",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-settlement-docs-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-settlement-docs real tool-result card: the settlement_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine check result (14 checklist items: 2 required missing, 1 short copies, 1 unstamped, 1 optional missing; completeness 66.67% (8/12 required), 4 blocking / 1 info; the same turn's `settlement_export` writes the 15-row review worksheet)",
+    "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>settlement_check</code> tool result — the input is the repo's `samples/quickstart/input/` 房建 checklist (14 items, byte-identical to the built-in template) and the 2026-11 submission (11 files) and the output is the tool's genuine check result (14 checklist items: 2 required missing, 1 short copies, 1 unstamped, 1 optional missing; completeness 66.67% (8/12 required), 4 blocking / 1 info; the same turn's `settlement_export` writes the 15-row review worksheet). The session is a fixture built from the real tool output and loaded by the host, not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T14:41:33.429Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-tt/toolview-settlement-20261213/session.v4.jsonl",
+    "session_id": "toolview-settlement-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-tt/scripts/capture-real.mjs <token-url-file> toolview-settlement-20261213 settlement_check docs/assets/dsh-settlement-docs-tool-card-2026-12-13.png capture-facts.json",
+    "input_construction": "Both inputs are the repo's committed samples/quickstart CSVs (the checklist is byte-identical to the built-in 房建 template, asserted by the quickstart); the export step writes under an isolated /tmp base dir so the repo stays clean. The template, check and export outputs are the tools' real render() text.",
+    "selectors": {
+      "tool_card": "[data-tool=\"settlement_check\"]",
+      "card_state_ok": "[data-tool=\"settlement_check\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity]",
+      "expand_card": "[data-tool=\"settlement_check\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares 3 real tool calls (settlement_template -> settlement_check -> settlement_export); the capture targets the single [data-tool=\"settlement_check\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"settlement_check\" and the real input (the 房建 checklist CSV + the 2026-11 submission CSV, rendered as the card input JSON)",
+      "output section is the tool's real render() text: \"竣工结算资料 14 项：缺件 2、份数不足 1、未签字 0、未盖章 1、非必需缺失 1；齐套率 66.67%（8/12 必需），4 个阻塞 / 1 个提示\"",
+      "the same fixture session carries the real settlement_template (14 items) and settlement_export (15 rows) render outputs",
+      "input construction recorded: both CSVs are committed under samples/quickstart/input; the checklist is byte-identical to the built-in 房建 template; the export writes under an isolated /tmp base dir",
+      "zero page errors; viewport 1440x900; PNG <= 400 KB"
+    ],
+    "image_sha256": "640aa3a6d361d0e9e7ed2d2c4166f11dfe52c6758a4e0e10863132cd9d79212b",
+    "image_bytes": 176724
   }
 ]

@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-hero-en-light.webp" width="100%" alt="dsh-settlement-docs बैनर: बाईं ओर नाम, मूल्य की दो पंक्तियाँ, प्रवाह उपशीर्षक और फ़ुटर; दाईं ओर settlement_check की पूर्णता जाँच शीट — आवासीय चेकलिस्ट की 14 पंक्तियाँ, आवश्यक/जमा प्रतियाँ, हस्ताक्षर/मुहर चिह्न और निर्णय: JS-01 में प्रतियाँ कम, JS-08 और JS-12 गुम, JS-10 पर मुहर नहीं और JS-14 वैकल्पिक अनुपस्थित; फ़ुटर में पूर्णता 66.67% (8/12 आवश्यक), कुल 64.29% (9/14), 4 अवरोधक / 1 सूचना और 15 पंक्तियों की वर्कशीट निर्यात रसीद; आँकड़े quickstart गोल्डन नमूने से">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-settlement-docs/main/docs/assets/dsh-settlement-docs-tool-card-2026-12-13.png" width="100%" alt="dsh-settlement-docs का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में settlement_check कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और जाँच परिणाम (14 checklist आइटम: 2 अनिवार्य गायब, 1 में प्रतियाँ कम, 1 बिना मुहर, 1 वैकल्पिक अनुपस्थित; पूर्णता 66.67% (8/12 अनिवार्य), 4 blocking / 1 info; उसी टर्न का `settlement_export` 15-पंक्ति worksheet लिखता है)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>settlement_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट रिपॉज़िटरी के `samples/quickstart/input/` की 房建 चेकलिस्ट (14 आइटम, अंतर्निहित टेम्पलेट से बाइट-दर-बाइट समान) और 2026-11 का वास्तविक सबमिशन (11 फ़ाइलें) है और आउटपुट जाँच परिणाम (14 checklist आइटम: 2 अनिवार्य गायब, 1 में प्रतियाँ कम, 1 बिना मुहर, 1 वैकल्पिक अनुपस्थित; पूर्णता 66.67% (8/12 अनिवार्य), 4 blocking / 1 info; उसी टर्न का `settlement_export` 15-पंक्ति worksheet लिखता है)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-settlement-docs
 
@@ -274,7 +273,9 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-वर्तमान संस्करण `0.2.8`, 73 टेस्ट पास (`node --test test/*.test.mjs`)। रिलीज़ गेट `node scripts/gate.mjs` = मेटाडेटा lint + सभी सार्वजनिक स्वीकृति पंक्तियाँ पास + quickstart गोल्डन पंक्ति मौजूद। शुरुआती बैनर और संरचना आरेख [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं (Pillow 1440×576 का हल्का/गहरा webp बनाता है, हाथ से लिखा SVG 1100×660 का संरचना आरेख बनाता है; हर संख्या `samples/quickstart/expected/result.json` से शब्दशः ली गई है; benchmark डेटा नहीं है, इसलिए evidence चार्ट नहीं बनता) और दोबारा चलाया जा सकता है; `docs/assets/quickstart.png` वास्तविक रन कैप्चर है और `docs/assets/quickstart.log` के साथ रखा गया है।
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-settlement-docs-tool-card-2026-12-13.png`: `settlement_check` रिपॉज़िटरी के `samples/quickstart/input/` की 房建 चेकलिस्ट (14 आइटम, अंतर्निहित टेम्पलेट से बाइट-दर-बाइट समान) और 2026-11 का वास्तविक सबमिशन (11 फ़ाइलें) पर वास्तव में चलाया गया (स्थानीय रूप से `tool.execute()` + `tool.output.render()`; इनपुट रिपॉज़िटरी के `samples/quickstart` नमूनों से हैं और इनपुट निर्माण पास के `capture.json` में दर्ज है); इसका आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
+
+वर्तमान संस्करण `0.2.9`, 73 टेस्ट पास (`node --test test/*.test.mjs`)। रिलीज़ गेट `node scripts/gate.mjs` = मेटाडेटा lint + सभी सार्वजनिक स्वीकृति पंक्तियाँ पास + quickstart गोल्डन पंक्ति मौजूद। शुरुआती बैनर और संरचना आरेख [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं (Pillow 1440×576 का हल्का/गहरा webp बनाता है, हाथ से लिखा SVG 1100×660 का संरचना आरेख बनाता है; हर संख्या `samples/quickstart/expected/result.json` से शब्दशः ली गई है; benchmark डेटा नहीं है, इसलिए evidence चार्ट नहीं बनता) और दोबारा चलाया जा सकता है; `docs/assets/quickstart.png` वास्तविक रन कैप्चर है और `docs/assets/quickstart.log` के साथ रखा गया है।
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `settlement`, `completion-documents`, `construction`, `document-checklist`, `csv`, `perrylink`
 
