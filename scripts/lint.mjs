@@ -43,12 +43,12 @@ for (const entry of [
 ]) {
   check(files.includes(entry), `files[] must include ${entry}`)
 }
-for (const readme of ['README.md', 'README.en.md']) {
+for (const readme of ['README.md', 'README-en.md']) {
   check(existsSync(readme), `${readme} is missing`)
 }
 
 const readmeZh = read('README.md')
-const readme = read('README.en.md')
+const readme = read('README-en.md')
 const troubleshooting = read('TROUBLESHOOTING.md')
 for (const [label, text, patterns] of [
   ['README', readmeZh, [/它是什么/, /适合[\s\S]*不适合/, /输入/, /输出/, /示例/, /权限/, /^#{2,3}\s*FAQ/m, new RegExp(pkg.version.replace(/\./g, '\\.'))]],
