@@ -7,10 +7,19 @@ export function csvField(value: string): string {
   return CSV_NEEDS_QUOTES.test(value) ? `"${value.replace(/"/g, '""')}"` : value
 }
 
+const FORMULA_LEAD = /^[=+\-@\t\r\n]/u
+const PLAIN_NUMBER = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/u
+/** Keep plain numbers intact, but prefix formula-shaped text so spreadsheets do not evaluate it. */
+function neutralizeFormula(value: string): string {
+  if (value === '' || !FORMULA_LEAD.test(value)) return value
+  if (PLAIN_NUMBER.test(value) && Number.isFinite(Number(value))) return value
+  return `'${value}`
+}
+
 /** Build a UTF-8 CSV body with a trailing newline; empty input yields an empty string. */
 export function toCsv(rows: readonly (readonly string[])[]): string {
   if (rows.length === 0) return ''
-  return `${rows.map((row) => row.map(csvField).join(',')).join('\n')}\n`
+  return `${rows.map((row) => row.map((value) => csvField(neutralizeFormula(value))).join(',')).join('\n')}\n`
 }
 
 /**
@@ -26,6 +35,7 @@ export function parseCsv(text: string): string[][] {
   let row: string[] = []
   let field = ''
   let inQuotes = false
+  let quoteClosed = false
   let index = 0
   while (index < source.length) {
     const char = source[index]
@@ -37,6 +47,7 @@ export function parseCsv(text: string): string[][] {
           continue
         }
         inQuotes = false
+        quoteClosed = true
         index += 1
         continue
       }
@@ -44,18 +55,25 @@ export function parseCsv(text: string): string[][] {
       index += 1
       continue
     }
-    if (char === '"' && field === '') {
+    if (quoteClosed && char !== ',' && char !== '\r' && char !== '\n') {
+      throw new SettlementError('E_SETTLEMENT_CSV_ROW', 'CSV 引号结束后还有多余字符')
+    }
+    if (char === '"' && field.trim() === '') {
+      field = ''
       inQuotes = true
+      quoteClosed = false
       index += 1
       continue
     }
     if (char === ',') {
       row.push(field)
       field = ''
+      quoteClosed = false
       index += 1
       continue
     }
     if (char === '\r') {
+      quoteClosed = false
       index += 1
       continue
     }
@@ -64,6 +82,7 @@ export function parseCsv(text: string): string[][] {
       rows.push(row)
       row = []
       field = ''
+      quoteClosed = false
       index += 1
       continue
     }

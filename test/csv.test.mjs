@@ -49,3 +49,14 @@ test('header helpers normalise case and spaces and return -1 for absent columns'
   assert.equal(cell(['x', ' y '], 1), 'y')
   assert.equal(cell(['x'], 9), '')
 })
+
+test('toCsv neutralizes formula prefixes but keeps plain numbers', () => {
+  assert.equal(toCsv([['=1+1']]), "'=1+1\n")
+  assert.equal(toCsv([['@cmd']]), "'@cmd\n")
+  assert.equal(toCsv([['-1.5']]), '-1.5\n')
+})
+
+test('quotes may start after leading spaces and trailing characters are rejected', () => {
+  assert.deepEqual(parseCsv('a,b\n1, "x,y"\n'), [['a', 'b'], ['1', 'x,y']])
+  assert.throws(() => parseCsv('a,b\n"x"y,2\n'), /E_SETTLEMENT_CSV_ROW/)
+})
