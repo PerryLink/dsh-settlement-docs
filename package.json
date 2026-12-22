@@ -25,6 +25,7 @@
     "THIRD-PARTY-NOTICES",
     "screenshots.json",
     "samples",
+    "docs/*.md",
     "docs/assets",
     "icon.svg",
     "locale/*.json"
