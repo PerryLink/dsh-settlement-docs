@@ -69,7 +69,7 @@ No se requiere archivo de configuración. Para anular el directorio base de expo
 ## Compatibilidad
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · Cero dependencias de ejecución
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · Cero dependencias de ejecución
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

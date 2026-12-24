@@ -69,7 +69,7 @@ dsh plugin add dsh-settlement-docs
 ## संगतता
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · शून्य रनटाइम निर्भरताएँ
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · शून्य रनटाइम निर्भरताएँ
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
