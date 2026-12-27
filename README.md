@@ -10,6 +10,11 @@
 
 ![dsh-settlement-docs 工具卡片](docs/assets/dsh-settlement-docs-tool-card-2026-12-13.png)
 
+
+### 装完后第一句试试
+
+> 帮我把这份竣工结算资料核对一下：缺哪些、份数够不够、有没有没签字的，再把核对表导出来。
+
 ## 简介
 
 `dsh-settlement-docs` 是面向工程造价与竣工结算归档场景的 DeepSeek Harness（DSH）本地插件。它内置房建、市政、装饰三类标准竣工结算资料清单模板，可将项目标准清单 CSV 与施工单位实际提交清单 CSV 进行确定性逐项比对，量化必交齐套率与总体齐套率，并生成可供多方会签复核的 UTF-8 BOM CSV 底稿。
@@ -31,6 +36,11 @@ dsh plugin add dsh-settlement-docs
 插件将读取仓库自带样例 `samples/quickstart/input/checklist-housing.csv` 与对应提交清单，输出缺项明细、齐套率并将核对表导出至 `$DSH_HOME/dsh-settlement-docs/exports/`。
 
 ![dsh-settlement-docs 快速上手示例](docs/assets/quickstart.png)
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -69,7 +79,7 @@ dsh plugin add dsh-settlement-docs
 ## 兼容性
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 零运行时依赖
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 零运行时依赖
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
