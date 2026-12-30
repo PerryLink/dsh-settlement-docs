@@ -20,7 +20,7 @@ export function createTools(deps: ToolDeps) {
   const check = defineTool({
     name: 'settlement_check',
     description:
-      'Check a final-settlement document checklist (code, name, required copies, required flag) against the actual submission (code, filename, copies, signed, stamped). Returns missing required documents, short copies, missing signatures/stamps, optional documents absent (info only) and the completeness rate. Read-only.',
+      'Check a final-settlement document checklist (code, name, required copies, required flag) against the actual submission (code, filename, copies, signed, stamped). Returns missing required…',
     parameters: {
       checklist_csv: { type: 'string', required: true },
       submission_csv: { type: 'string', required: true },
@@ -37,6 +37,7 @@ export function createTools(deps: ToolDeps) {
       },
       render: (_args, value) => text(checkSentence(value as unknown as CheckResult)),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return checkDocuments(args.checklist_csv, args.submission_csv)
     },
@@ -70,6 +71,7 @@ export function createTools(deps: ToolDeps) {
         )
       },
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return buildTemplate(args.project_type)
     },
@@ -78,7 +80,7 @@ export function createTools(deps: ToolDeps) {
   const exportCsv = defineTool({
     name: 'settlement_export',
     description:
-      'Re-run the document check and write the review worksheet CSV (UTF-8 BOM, one row per checklist line with issue types and messages) under $DSH_HOME/dsh-settlement-docs/exports; returns path, rows, bytes and sha256. Local R1 write.',
+      'Re-run the document check and write the review worksheet CSV (UTF-8 BOM, one row per checklist line with issue types and messages) under $DSH_HOME/dsh-settlement-docs/exports; returns path…',
     parameters: {
       checklist_csv: { type: 'string', required: true },
       submission_csv: { type: 'string', required: true },
