@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[English](README-en.md)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **已弃用（2026-12-06）**：本插件已标记弃用且默认不在插件列表展示（`dsh.bundle.listedByDefault: false`）。新建工程竣工资料核对流程请迁移至替代插件 **[dsh-construction-doc-check](https://github.com/PerryLink/dsh-construction-doc-check)**。
 
@@ -116,7 +116,7 @@ pnpm install
 pnpm run check
 ```
 
-`pnpm run check` 将依次执行 `pnpm run lint && pnpm run typecheck && pnpm test && pnpm gate`。
+`pnpm run check` 将依次执行 `pnpm run lint && pnpm run typecheck && pnpm test && pnpm run check:readmes && pnpm gate`。
 
 本仓库采用 [Apache-2.0](LICENSE) 许可证开源。
 
